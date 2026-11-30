@@ -1299,7 +1299,7 @@ function vComp(){const me=G.T[G.me];const v=UI.cv??me.lg;let h=`<div class="chip
 /* ---------- Sponsors ---------- */
 const SPN=['Volta Motors','Nordwave','Kivu Telecom','Lumio Bank','Atlas Énergie','Zenka Sport','Sahel Air','Orbis Assurances','Mavu Mobile','Kora Boissons'];
 
-function menu(){sheet(`<h2>Menu</h2><p class="note" style="margin:2px 0 8px">Version 3.5 (30 nov.)</p><p class="mut">La partie est sauvegardée automatiquement dans ce navigateur. Pour la garder ailleurs, copiez le code de sauvegarde.</p>
+function menu(){sheet(`<h2>Menu</h2><p class="note" style="margin:2px 0 8px">Version 3.5 (30 nov.)</p>${G&&!G.bonus20?`<button class="pri" style="width:100%;margin-bottom:8px" data-a="bon20">Recevoir le bonus de 20 M€</button>`:''}<p class="mut">La partie est sauvegardée automatiquement dans ce navigateur. Pour la garder ailleurs, copiez le code de sauvegarde.</p>
  <button style="width:100%;margin-bottom:8px" data-a="exp">Copier le code de sauvegarde</button><textarea id="imp" placeholder="Collez un code de sauvegarde ici"></textarea><button style="width:100%;margin-top:8px" data-a="imp">Charger ce code</button>
  <button style="width:100%;margin-top:8px" data-a="fs">Plein écran</button><button style="width:100%;margin-top:8px" data-a="snd">Sons : ${sndOn()?'activés':'désactivés'}</button><button style="width:100%;margin-top:8px" data-a="guide">Guide du jeu</button><button class="dan" style="width:100%;margin-top:14px" data-a="newg">Mes carrières / nouvelle partie</button><button style="width:100%;margin-top:8px" data-a="close">Fermer</button>`)}
 
@@ -1325,6 +1325,7 @@ document.addEventListener('click',e=>{if(!AC&&sndOn())ac();const b=e.target.clos
  case 'form':{const old=me.xi.filter(Boolean);me.form=v;me.xi=bestXI(me);render();break}
  case 'ment':me.ment=+v;render();break;
  case 'press':me.press=+v;render();break;
+ case 'bon20':{if(G.bonus20)break;G.bonus20=1;me.bud+=20;news(`Bonus du président : +20 M€ pour ${me.n} !`);close();save();render();toast('+20 M€ ajoutés à votre budget !');break}
  case 'mkp':UI.mk.p=v;render();break;
  case 'mkf':UI.mk.f=v;render();break;
  case 'mkm':UI.mk.max=+v;render();break;
