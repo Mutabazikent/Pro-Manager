@@ -529,7 +529,7 @@ function startSeason(first){
  LGS.forEach((L,li)=>{const ids=G.T.filter(t=>t.lg===li).map(t=>t.id);G.fx[li]=rr(ids);G.tabs[li]=Object.fromEntries(ids.map(i=>[i,blank()]))});
  let q=[];if(first){LGS.forEach((L,li)=>{q.push(...G.T.filter(t=>t.lg===li).sort((a,b)=>b.lvl-a.lvl).slice(0,L.cl).map(t=>t.id))})}else q=G.nextCL;
  q=q.filter(id=>G.T[id]);if(q.length%2)q.pop();G.cl={ids:q,tab:Object.fromEntries(q.map(i=>[i,blank()])),rounds:clPairs(q),ko:{},kw:{},win:null};
- {let c=(first?null:G.nextCAF)||cafQual(null);c=c.filter(id=>G.T[id]&&!q.includes(id));if(c.length%2)c.pop();G.caf={ids:c,tab:Object.fromEntries(c.map(i=>[i,blank()])),rounds:c.length>=4?clPairs(c):[[],[],[],[]],ko:{},kw:{},win:null}}scInit(first);if(!first)aiLoans();
+ {let c=(first?null:G.nextCAF)||cafQual(null);c=c.filter(id=>G.T[id]&&!q.includes(id));if(c.length%2)c.pop();G.caf={ids:c,tab:Object.fromEntries(c.map(i=>[i,blank()])),rounds:c.length>=4?clPairs(c):[[],[],[],[]],ko:{},kw:{},win:null}}scInit(first);if(!first){aiLoans();if(G.biGift99)biEurope(1)}
  Object.values(G.P).forEach(p=>{p.g=0;p.a=0;p.ap=0;p.rt=0;p.yc=0;p.sn=-1;p.ptd=0;p.iw=0});
  G.T.forEach(t=>{t.obj=expRank(t)});
  const me=G.T[G.me];intake(me);if(!me.spD)G.spOff=null;
@@ -545,7 +545,7 @@ function intake(t){const n=2+Math.floor(fl10(t.fac.yo)/3);const got=[];for(let i
 function eff(p,s){return p.o*pfit(p,s)*(.7+.3*p.ft/100)}
 function bestXI(t,avoid){const S=slots(t.form),av=t.ids.map(i=>G.P[i]).filter(p=>!p.inj&&!p.sus&&!(avoid&&avoid.has(p.id)));const used=new Set(),xi=Array(11).fill(null);
  const order=S.map((s,i)=>i).sort((a,b)=>(S[a]==='GB'?-1:0)-(S[b]==='GB'?-1:0));
- for(const i of order){let b=null,bv=-1;for(const p of av){if(used.has(p.id))continue;const v=eff(p,S[i]);if(v>bv){bv=v;b=p}}if(b){used.add(b.id);xi[i]=b.id}}return xi}
+ for(const i of order){let b=null,bv=-1;for(const p of av){if(used.has(p.id))continue;const v=eff(p,S[i])+(p.ptm&&t.id!==G.me&&pfit(p,S[i])>=.9?25:0);if(v>bv){bv=v;b=p}}if(b){used.add(b.id);xi[i]=b.id}}return xi}
 function strength(form,xi){const SL=slots(form);let a=0,aw=0,d=0,dw=0,m=0,mw=0,n=0;const W={G:[0,1.6,0],D:[.1,1,.3],M:[.5,.45,1],A:[1,.1,.35]};
  xi.forEach((id,i)=>{const p=G.P[id];if(!p)return;n++;const e=p.o*pfit(p,SL[i])*(.7+.3*p.ft/100)*(.96+p.mr/1250);const w=W[LINE[SL[i]]];a+=e*w[0];aw+=w[0];d+=e*w[1];dw+=w[1];m+=e*w[2];mw+=w[2]});
  const c=k=>SL.filter(s=>LINE[s]===k).length;let A=a/(aw||1)+.9*(c('A')-2)+.3*(c('M')-4),D=d/(dw||1)+.9*(c('D')-4)+.3*(c('M')-4),M=m/(mw||1)+.6*(c('M')-4);
@@ -1136,6 +1136,15 @@ function simWeeks(n){close();const s0=G.season,me=G.T[G.me];const in0=G.inbox.le
  try{while(k<n&&G.season===s0){const ms=matchesOf(G.ev);const mine=ms.find(m=>m.h===G.me||m.a===G.me);G.cur={ms,mine};if(mine){prepTeam(G.T[mine.h]);prepTeam(G.T[mine.a]);capBoost(me);const r=simQuick(mine);G.fanD=null;finishEvent(r);const d=mine.h===G.me?r.hg-r.ag:r.ag-r.hg;if(d>0||(d===0&&r.pw===G.me&&mine.c!=='L'&&mine.c!=='C'))W++;else if(d===0&&(mine.c==='L'||mine.c==='C'))D++;else L++}else finishEvent(null);k++;
   if(G.sack){why='Le président veut vous voir.';break}if(G.season!==s0)break;if(G.inbox.length>in0){why='Une offre est arrivée pour un de vos joueurs.';break}if(imp()>ms0){why='Nouveau message important dans votre boîte.';break}}}finally{UI.bulk=0}
  save();render();toast(`${k} semaine${k>1?'s':''} simulée${k>1?'s':''} : ${W} V · ${D} N · ${L} D.${why?' Arrêt : '+why:''}`)}
+function bi99(p){p.pt=99;p.pc=99;p.p0=99;p.o=Math.max(p.o,62);p.big=1}
+const EURO=[0,1,2,3,4];
+function biEurope(quiet){const me=G.T[G.me];const inEU=p=>p.tm>=0&&G.T[p.tm]&&EURO.includes(G.T[p.tm].lg);
+ const L=Object.values(G.P).filter(p=>natOf(p)==='BI'&&p.ag<=21&&p.pt>=88&&p.tm!==G.me&&!me.ac.includes(p.id)&&!isLI(p)&&!p.lo&&!inEU(p)&&!(p.tm>=0&&G.T[p.tm]&&G.T[p.tm].ac.includes(p.id)));
+ const dest=G.T.filter(t=>EURO.includes(t.lg)&&t.id!==G.me&&t.lvl>=66&&t.lvl<=80);const used={};const out=[];
+ L.forEach(p=>{const c=dest.filter(t=>(used[t.id]||0)<1&&t.ids.length<30);if(!c.length)return;const t=pick(c);used[t.id]=(used[t.id]||0)+1;
+  if(p.tm===-1)G.fa=G.fa.filter(i=>i!==p.id);else{const s=G.T[p.tm];s.ids=s.ids.filter(x=>x!==p.id);s.xi=s.xi.map(x=>x===p.id?null:x);s.bud+=val(p)*.5}
+  p.tm=t.id;t.ids.push(p.id);p.ptm=1;p.ct=ri(3,5);p.ls=0;p.sc=0;out.push(`${p.n} → ${t.n}`)});
+ if(out.length)news(quiet?`${out.length} pépite(s) burundaise(s) partent en Europe avec du temps de jeu garanti : ${out.join(', ')}.`:`Les autres pépites burundaises partent en Europe, avec du temps de jeu garanti : ${out.join(', ')}.`);return out}
 /* ---------- Fenêtres de transferts ---------- */
 const MWIN=[[0,5,'été'],[13,16,'hiver']];
 function mercato(){const ev=G.ev;const MW=mwinL();for(const [a,b,n] of MW)if(ev>=a&&ev<=b)return {open:true,n,left:b-ev+1};const nx=MW.find(([a])=>a>ev);return {open:false,next:nx?nx[0]+1:null}}
@@ -1347,7 +1356,7 @@ function vComp(){const me=G.T[G.me];const v=UI.cv??me.lg;let h=`<div class="chip
 /* ---------- Sponsors ---------- */
 const SPN=['Volta Motors','Nordwave','Kivu Telecom','Lumio Bank','Atlas Énergie','Zenka Sport','Sahel Air','Orbis Assurances','Mavu Mobile','Kora Boissons'];
 
-function menu(){sheet(`<h2>Menu</h2><p class="note" style="margin:2px 0 8px">Version 3.6 (30 nov.)</p>${G&&!G.biGift?`<button class="pri" style="width:100%;margin-bottom:8px" data-a="bigift">🇧🇮 Recevoir les 5 meilleures pépites burundaises</button>`:''}${G&&!G.bonus50?`<button class="pri" style="width:100%;margin-bottom:8px" data-a="bon20">Recevoir le bonus de ${G.bonus20?'30 M€ (pour arriver à 50 M€)':'50 M€'}</button>`:''}<p class="mut">La partie est sauvegardée automatiquement dans ce navigateur. Pour la garder ailleurs, copiez le code de sauvegarde.</p>
+function menu(){sheet(`<h2>Menu</h2><p class="note" style="margin:2px 0 8px">Version 3.6 (30 nov.)</p>${G&&!G.biGift?`<button class="pri" style="width:100%;margin-bottom:8px" data-a="bigift">🇧🇮 Recevoir les 5 meilleures pépites burundaises</button>`:''}${G&&G.biGift&&!G.biGift99?`<button class="pri" style="width:100%;margin-bottom:8px" data-a="bigift99">🇧🇮 Passer mes 5 pépites burundaises à 99 de potentiel</button>`:''}${G&&!G.bonus50?`<button class="pri" style="width:100%;margin-bottom:8px" data-a="bon20">Recevoir le bonus de ${G.bonus20?'30 M€ (pour arriver à 50 M€)':'50 M€'}</button>`:''}<p class="mut">La partie est sauvegardée automatiquement dans ce navigateur. Pour la garder ailleurs, copiez le code de sauvegarde.</p>
  <button style="width:100%;margin-bottom:8px" data-a="exp">Copier le code de sauvegarde</button><textarea id="imp" placeholder="Collez un code de sauvegarde ici"></textarea><button style="width:100%;margin-top:8px" data-a="imp">Charger ce code</button>
  <button style="width:100%;margin-top:8px" data-a="fs">Plein écran</button><button style="width:100%;margin-top:8px" data-a="snd">Sons : ${sndOn()?'activés':'désactivés'}</button><button style="width:100%;margin-top:8px" data-a="guide">Guide du jeu</button><button class="dan" style="width:100%;margin-top:14px" data-a="newg">Mes carrières / nouvelle partie</button><button style="width:100%;margin-top:8px" data-a="close">Fermer</button>`)}
 
@@ -1373,7 +1382,8 @@ document.addEventListener('click',e=>{if(!AC&&sndOn())ac();const b=e.target.clos
  case 'form':{const old=me.xi.filter(Boolean);me.form=v;me.xi=bestXI(me);render();break}
  case 'ment':me.ment=+v;render();break;
  case 'press':me.press=+v;render();break;
- case 'bigift':{if(G.biGift)break;G.biGift=1;const L=Object.values(G.P).filter(p=>natOf(p)==='BI'&&p.ag<=21&&p.tm!==G.me&&!me.ac.includes(p.id)&&!isLI(p)&&!(p.tm>=0&&G.T[p.tm]&&G.T[p.tm].ac.includes(p.id))).sort((a,b)=>(b.pt+b.o*.25)-(a.pt+a.o*.25)).slice(0,5);while(L.length<5)L.push(biGem(-1,ri(16,18)));const got=[];L.forEach(p=>{if(p.tm===-1)G.fa=G.fa.filter(i=>i!==p.id);else if(G.T[p.tm]){const t=G.T[p.tm];t.ids=t.ids.filter(x=>x!==p.id);t.xi=t.xi.map(x=>x===p.id?null:x)}p.tm=G.me;p.lo=0;p.ls=0;p.sc=0;p.ct=5;p.so=0;p.rc=0;p.mr=90;if(!me.ids.includes(p.id))me.ids.push(p.id);got.push(`${p.n} (${p.ps}, ${Math.round(p.o)}→${Math.round(p.pt)})`)});news(`Cadeau : 5 pépites burundaises rejoignent ${me.n} : ${got.join(', ')} !`);close();save();render();toast('5 pépites burundaises ont rejoint votre équipe !');break}
+ case 'bigift99':{if(G.biGift99)break;G.biGift99=1;let L=(G.biGiftIds||[]).map(i=>G.P[i]).filter(p=>p&&p.tm===G.me);if(L.length<5){const more=me.ids.map(i=>G.P[i]).filter(p=>p&&natOf(p)==='BI'&&p.ag<=23&&!L.includes(p)).sort((a,b)=>(b.pt+b.o*.25)-(a.pt+a.o*.25));L=L.concat(more).slice(0,5)}L.forEach(bi99);news(`Vos pépites burundaises visent désormais 99 : ${L.map(p=>p.n).join(', ')} !`);biEurope();close();save();render();toast('Potentiel 99 pour vos 5 pépites burundaises !');break}
+ case 'bigift':{if(G.biGift)break;G.biGift=1;const L=Object.values(G.P).filter(p=>natOf(p)==='BI'&&p.ag<=21&&p.tm!==G.me&&!me.ac.includes(p.id)&&!isLI(p)&&!(p.tm>=0&&G.T[p.tm]&&G.T[p.tm].ac.includes(p.id))).sort((a,b)=>(b.pt+b.o*.25)-(a.pt+a.o*.25)).slice(0,5);while(L.length<5)L.push(biGem(-1,ri(16,18)));const got=[];L.forEach(p=>{if(p.tm===-1)G.fa=G.fa.filter(i=>i!==p.id);else if(G.T[p.tm]){const t=G.T[p.tm];t.ids=t.ids.filter(x=>x!==p.id);t.xi=t.xi.map(x=>x===p.id?null:x)}p.tm=G.me;p.lo=0;p.ls=0;p.sc=0;p.ct=5;p.so=0;p.rc=0;p.mr=90;p.ptm=0;bi99(p);if(!me.ids.includes(p.id))me.ids.push(p.id);got.push(`${p.n} (${p.ps}, ${Math.round(p.o)}→99)`)});G.biGift99=1;G.biGiftIds=L.map(p=>p.id);news(`Cadeau : 5 pépites burundaises rejoignent ${me.n} : ${got.join(', ')} !`);biEurope();close();save();render();toast('5 pépites burundaises ont rejoint votre équipe !');break}
  case 'bon20':{if(G.bonus50)break;const x=G.bonus20?30:50;G.bonus20=1;G.bonus50=1;me.bud+=x;news(`Bonus du président : +${x} M€ pour ${me.n} !`);close();save();render();toast(`+${x} M€ ajoutés à votre budget !`);break}
  case 'mkp':UI.mk.p=v;render();break;
  case 'mkf':UI.mk.f=v;render();break;
