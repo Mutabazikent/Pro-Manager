@@ -1347,7 +1347,7 @@ function vComp(){const me=G.T[G.me];const v=UI.cv??me.lg;let h=`<div class="chip
 /* ---------- Sponsors ---------- */
 const SPN=['Volta Motors','Nordwave','Kivu Telecom','Lumio Bank','Atlas Énergie','Zenka Sport','Sahel Air','Orbis Assurances','Mavu Mobile','Kora Boissons'];
 
-function menu(){sheet(`<h2>Menu</h2><p class="note" style="margin:2px 0 8px">Version 3.6 (30 nov.)</p>${G&&!G.bonus50?`<button class="pri" style="width:100%;margin-bottom:8px" data-a="bon20">Recevoir le bonus de ${G.bonus20?'30 M€ (pour arriver à 50 M€)':'50 M€'}</button>`:''}<p class="mut">La partie est sauvegardée automatiquement dans ce navigateur. Pour la garder ailleurs, copiez le code de sauvegarde.</p>
+function menu(){sheet(`<h2>Menu</h2><p class="note" style="margin:2px 0 8px">Version 3.6 (30 nov.)</p>${G&&!G.biGift?`<button class="pri" style="width:100%;margin-bottom:8px" data-a="bigift">🇧🇮 Recevoir les 5 meilleures pépites burundaises</button>`:''}${G&&!G.bonus50?`<button class="pri" style="width:100%;margin-bottom:8px" data-a="bon20">Recevoir le bonus de ${G.bonus20?'30 M€ (pour arriver à 50 M€)':'50 M€'}</button>`:''}<p class="mut">La partie est sauvegardée automatiquement dans ce navigateur. Pour la garder ailleurs, copiez le code de sauvegarde.</p>
  <button style="width:100%;margin-bottom:8px" data-a="exp">Copier le code de sauvegarde</button><textarea id="imp" placeholder="Collez un code de sauvegarde ici"></textarea><button style="width:100%;margin-top:8px" data-a="imp">Charger ce code</button>
  <button style="width:100%;margin-top:8px" data-a="fs">Plein écran</button><button style="width:100%;margin-top:8px" data-a="snd">Sons : ${sndOn()?'activés':'désactivés'}</button><button style="width:100%;margin-top:8px" data-a="guide">Guide du jeu</button><button class="dan" style="width:100%;margin-top:14px" data-a="newg">Mes carrières / nouvelle partie</button><button style="width:100%;margin-top:8px" data-a="close">Fermer</button>`)}
 
@@ -1373,6 +1373,7 @@ document.addEventListener('click',e=>{if(!AC&&sndOn())ac();const b=e.target.clos
  case 'form':{const old=me.xi.filter(Boolean);me.form=v;me.xi=bestXI(me);render();break}
  case 'ment':me.ment=+v;render();break;
  case 'press':me.press=+v;render();break;
+ case 'bigift':{if(G.biGift)break;G.biGift=1;const L=Object.values(G.P).filter(p=>natOf(p)==='BI'&&p.ag<=21&&p.tm!==G.me&&!me.ac.includes(p.id)&&!isLI(p)&&!(p.tm>=0&&G.T[p.tm]&&G.T[p.tm].ac.includes(p.id))).sort((a,b)=>(b.pt+b.o*.25)-(a.pt+a.o*.25)).slice(0,5);while(L.length<5)L.push(biGem(-1,ri(16,18)));const got=[];L.forEach(p=>{if(p.tm===-1)G.fa=G.fa.filter(i=>i!==p.id);else if(G.T[p.tm]){const t=G.T[p.tm];t.ids=t.ids.filter(x=>x!==p.id);t.xi=t.xi.map(x=>x===p.id?null:x)}p.tm=G.me;p.lo=0;p.ls=0;p.sc=0;p.ct=5;p.so=0;p.rc=0;p.mr=90;if(!me.ids.includes(p.id))me.ids.push(p.id);got.push(`${p.n} (${p.ps}, ${Math.round(p.o)}→${Math.round(p.pt)})`)});news(`Cadeau : 5 pépites burundaises rejoignent ${me.n} : ${got.join(', ')} !`);close();save();render();toast('5 pépites burundaises ont rejoint votre équipe !');break}
  case 'bon20':{if(G.bonus50)break;const x=G.bonus20?30:50;G.bonus20=1;G.bonus50=1;me.bud+=x;news(`Bonus du président : +${x} M€ pour ${me.n} !`);close();save();render();toast(`+${x} M€ ajoutés à votre budget !`);break}
  case 'mkp':UI.mk.p=v;render();break;
  case 'mkf':UI.mk.f=v;render();break;
